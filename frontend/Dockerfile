@@ -31,10 +31,10 @@ RUN npm run build
 # ------- assembly ---------------
 FROM deps AS assembly
 
-ARG DOMAIN
-ARG APP_LANG
-ARG BUILD_FILE
-ARG EXT
+ARG DOMAIN=frontend
+ARG APP_LANG=java
+ARG BUILD_FILE=build.gradle
+ARG EXT=java
 
 ENV BUILD_FILE=${BUILD_FILE}
 
@@ -77,7 +77,7 @@ RUN cp -R ${DOMAIN_DIR}/resources .
 # -------- build ----------------
 FROM gradle:8-jdk21 AS build
 
-ARG APP_LANG
+ARG APP_LANG=java
 ENV APP_LANG=${APP_LANG}
 
 WORKDIR /app
